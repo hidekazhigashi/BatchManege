@@ -1,0 +1,263 @@
+[2025-08-21T11:43:19.052Z] [INFO] [win32-MDT0164-1755775929597] サーバー接続が切断されました
+[2025-08-21T11:43:19.054Z] [INFO] [win32-MDT0164-1755775929597] 1秒後に再接続を試行します (1/600)
+[2025-08-21T11:43:19.571Z] [INFO] [win32-MDT0164-1755775929597] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T11:43:19.576Z] [ERROR] [win32-MDT0164-1755775929597] サーバー接続エラー: 
+[2025-08-21T11:43:19.577Z] [INFO] [win32-MDT0164-1755775929597] サーバー接続が切断されました
+[2025-08-21T11:43:19.578Z] [INFO] [win32-MDT0164-1755775929597] 1秒後に再接続を試行します (2/600)
+[2025-08-21T11:43:20.581Z] [INFO] [win32-MDT0164-1755775929597] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T11:43:20.587Z] [ERROR] [win32-MDT0164-1755775929597] サーバー接続エラー: 
+[2025-08-21T11:43:20.588Z] [INFO] [win32-MDT0164-1755775929597] サーバー接続が切断されました
+[2025-08-21T11:43:20.589Z] [INFO] [win32-MDT0164-1755775929597] 2秒後に再接続を試行します (3/600)
+[2025-08-21T11:43:22.615Z] [INFO] [win32-MDT0164-1755775929597] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T11:43:22.636Z] [ERROR] [win32-MDT0164-1755775929597] サーバー接続エラー: 
+[2025-08-21T11:43:22.639Z] [INFO] [win32-MDT0164-1755775929597] サーバー接続が切断されました
+[2025-08-21T11:43:22.644Z] [INFO] [win32-MDT0164-1755775929597] 4秒後に再接続を試行します (4/600)
+[2025-08-21T11:43:40.548Z] [INFO] [win32-MDT0164-1755776620548] バッチエージェント（WebSocket版）が起動しました
+[2025-08-21T11:43:40.559Z] [INFO] [win32-MDT0164-1755776620548]   - Agent ID: win32-MDT0164-1755776620548
+[2025-08-21T11:43:40.560Z] [INFO] [win32-MDT0164-1755776620548]   - Platform: win32
+[2025-08-21T11:43:40.563Z] [INFO] [win32-MDT0164-1755776620548]   - Max Jobs: 5
+[2025-08-21T11:43:40.565Z] [INFO] [win32-MDT0164-1755776620548]   - PID: 42964
+[2025-08-21T11:43:40.572Z] [INFO] [win32-MDT0164-1755776620548] WebSocketサーバーがポート 5066 で起動しました
+[2025-08-21T11:43:41.588Z] [INFO] [win32-MDT0164-1755776620548] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T11:43:41.617Z] [INFO] [win32-MDT0164-1755776620548] サーバーに接続しました
+[2025-08-21T11:43:41.624Z] [WARN] [win32-MDT0164-1755776620548] サーバーからの未知のメッセージ: registered
+[2025-08-21T11:44:36.741Z] [INFO] [win32-MDT0164-1755776620548] ファイル存在確認: C:\Users\user\dev\test.bat -> 存在
+[2025-08-21T11:44:42.775Z] [INFO] [win32-MDT0164-1755776620548] ファイル存在確認: C:\Users\user\dev\test.bat -> 存在
+[2025-08-21T11:44:42.884Z] [INFO] [win32-MDT0164-1755776620548] ジョブ batch-2-1755776682777 が終了しました (code: 0, signal: null)
+[2025-08-21T11:48:46.992Z] [INFO] [win32-MDT0164-1755776620548] サーバー接続が切断されました
+[2025-08-21T11:48:46.994Z] [INFO] [win32-MDT0164-1755776620548] 1秒後に再接続を試行します (1/600)
+[2025-08-21T11:48:47.496Z] [INFO] [win32-MDT0164-1755776620548] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T11:48:47.503Z] [ERROR] [win32-MDT0164-1755776620548] サーバー接続エラー: 
+[2025-08-21T11:48:47.505Z] [INFO] [win32-MDT0164-1755776620548] サーバー接続が切断されました
+[2025-08-21T11:48:47.506Z] [INFO] [win32-MDT0164-1755776620548] 1秒後に再接続を試行します (2/600)
+[2025-08-21T11:48:48.510Z] [INFO] [win32-MDT0164-1755776620548] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T11:48:48.514Z] [ERROR] [win32-MDT0164-1755776620548] サーバー接続エラー: 
+[2025-08-21T11:48:48.515Z] [INFO] [win32-MDT0164-1755776620548] サーバー接続が切断されました
+[2025-08-21T11:48:48.516Z] [INFO] [win32-MDT0164-1755776620548] 2秒後に再接続を試行します (3/600)
+[2025-08-21T11:48:50.525Z] [INFO] [win32-MDT0164-1755776620548] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T11:48:50.535Z] [ERROR] [win32-MDT0164-1755776620548] サーバー接続エラー: 
+[2025-08-21T11:48:50.538Z] [INFO] [win32-MDT0164-1755776620548] サーバー接続が切断されました
+[2025-08-21T11:48:50.540Z] [INFO] [win32-MDT0164-1755776620548] 4秒後に再接続を試行します (4/600)
+[2025-08-21T11:48:54.558Z] [INFO] [win32-MDT0164-1755776620548] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T11:48:54.567Z] [ERROR] [win32-MDT0164-1755776620548] サーバー接続エラー: 
+[2025-08-21T11:48:54.569Z] [INFO] [win32-MDT0164-1755776620548] サーバー接続が切断されました
+[2025-08-21T11:48:54.574Z] [INFO] [win32-MDT0164-1755776620548] 8秒後に再接続を試行します (5/600)
+[2025-08-21T11:49:02.579Z] [INFO] [win32-MDT0164-1755776620548] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T11:49:02.584Z] [INFO] [win32-MDT0164-1755776620548] サーバーに接続しました
+[2025-08-21T11:49:02.587Z] [WARN] [win32-MDT0164-1755776620548] サーバーからの未知のメッセージ: registered
+[2025-08-21T12:32:03.419Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779523419] バッチエージェント（WebSocket版）が起動しました
+[2025-08-21T12:32:03.420Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779523419]   - Agent ID: darwin-appurunoMacBook-Air.local-1755779523419
+[2025-08-21T12:32:03.422Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779523419]   - Platform: darwin
+[2025-08-21T12:32:03.423Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779523419]   - Max Jobs: 5
+[2025-08-21T12:32:03.425Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779523419]   - PID: 54165
+[2025-08-21T12:32:03.427Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779523419] WebSocketサーバーがポート 5066 で起動しました
+[2025-08-21T12:32:04.431Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779523419] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T12:32:04.458Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779523419] サーバーに接続しました
+[2025-08-21T12:32:04.463Z] [WARN] [darwin-appurunoMacBook-Air.local-1755779523419] サーバーからの未知のメッセージ: registered
+[2025-08-21T12:34:47.116Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779523419] ファイル存在確認: /Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T12:34:47.126Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779523419] サーバー接続が切断されました
+[2025-08-21T12:34:47.128Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779523419] 1秒後に再接続を試行します (1/600)
+[2025-08-21T12:39:07.305Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] バッチエージェント（WebSocket版）が起動しました
+[2025-08-21T12:39:07.307Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305]   - Agent ID: darwin-appurunoMacBook-Air.local-1755779947305
+[2025-08-21T12:39:07.308Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305]   - Platform: darwin
+[2025-08-21T12:39:07.309Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305]   - Max Jobs: 5
+[2025-08-21T12:39:07.311Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305]   - PID: 55713
+[2025-08-21T12:39:07.312Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] WebSocketサーバーがポート 5066 で起動しました
+[2025-08-21T12:39:08.313Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T12:39:08.335Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] サーバーに接続しました
+[2025-08-21T12:39:08.339Z] [WARN] [darwin-appurunoMacBook-Air.local-1755779947305] サーバーからの未知のメッセージ: registered
+[2025-08-21T12:39:51.866Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] ファイル存在確認: /Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T12:39:58.021Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] ファイル存在確認: /Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T12:39:58.058Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] ジョブ batch-2-1755779998025 が終了しました (code: 126, signal: null)
+[2025-08-21T12:40:19.248Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] ファイル存在確認: /Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T12:40:19.287Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] ジョブ batch-2-1755780019250 が終了しました (code: 126, signal: null)
+[2025-08-21T12:45:19.813Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] サーバー接続が切断されました
+[2025-08-21T12:45:19.813Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] 1秒後に再接続を試行します (1/600)
+[2025-08-21T12:45:20.316Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T12:45:20.322Z] [ERROR] [darwin-appurunoMacBook-Air.local-1755779947305] サーバー接続エラー: 
+[2025-08-21T12:45:20.325Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] サーバー接続が切断されました
+[2025-08-21T12:45:20.326Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] 1秒後に再接続を試行します (2/600)
+[2025-08-21T12:45:21.330Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T12:45:21.334Z] [ERROR] [darwin-appurunoMacBook-Air.local-1755779947305] サーバー接続エラー: 
+[2025-08-21T12:45:21.336Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] サーバー接続が切断されました
+[2025-08-21T12:45:21.338Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] 2秒後に再接続を試行します (3/600)
+[2025-08-21T12:45:23.341Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T12:45:23.342Z] [ERROR] [darwin-appurunoMacBook-Air.local-1755779947305] サーバー接続エラー: 
+[2025-08-21T12:45:23.344Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] サーバー接続が切断されました
+[2025-08-21T12:45:23.346Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] 4秒後に再接続を試行します (4/600)
+[2025-08-21T12:45:27.348Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T12:45:27.356Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] サーバーに接続しました
+[2025-08-21T12:45:27.360Z] [WARN] [darwin-appurunoMacBook-Air.local-1755779947305] サーバーからの未知のメッセージ: registered
+[2025-08-21T12:46:20.331Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] ファイル存在確認: /Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T12:46:26.003Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] ファイル存在確認: /Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T12:46:26.047Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] ジョブ batch-2-1755780386006 が終了しました (code: 126, signal: null)
+[2025-08-21T12:46:44.655Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] ファイル存在確認: /Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T12:46:44.689Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] ジョブ batch-2-1755780404656 が終了しました (code: 126, signal: null)
+[2025-08-21T12:47:37.388Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] ファイル存在確認: /Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T12:47:37.430Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] ジョブ batch-2-1755780457392 が終了しました (code: 126, signal: null)
+[2025-08-21T12:49:08.071Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:49:15.426Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:49:20.034Z] [INFO] [darwin-appurunoMacBook-Air.local-1755779947305] ファイル存在確認: /Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T12:51:03.175Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780663174] バッチエージェント（WebSocket版）が起動しました
+[2025-08-21T12:51:03.176Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780663174]   - Agent ID: darwin-appurunoMacBook-Air.local-1755780663174
+[2025-08-21T12:51:03.178Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780663174]   - Platform: darwin
+[2025-08-21T12:51:03.179Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780663174]   - Max Jobs: 5
+[2025-08-21T12:51:03.180Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780663174]   - PID: 58006
+[2025-08-21T12:51:03.182Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780663174] WebSocketサーバーがポート 5066 で起動しました
+[2025-08-21T12:51:04.184Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780663174] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T12:51:04.199Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780663174] サーバーに接続しました
+[2025-08-21T12:51:04.201Z] [WARN] [darwin-appurunoMacBook-Air.local-1755780663174] サーバーからの未知のメッセージ: registered
+[2025-08-21T12:51:50.905Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780663174] ファイル存在確認: /Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T12:51:55.500Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780663174] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:51:56.786Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780663174] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:51:57.000Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780663174] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:51:57.179Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780663174] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:51:57.360Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780663174] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:51:57.514Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780663174] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:51:57.689Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780663174] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:51:57.879Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780663174] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:53:57.071Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780837071] バッチエージェント（WebSocket版）が起動しました
+[2025-08-21T12:53:57.073Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780837071]   - Agent ID: darwin-appurunoMacBook-Air.local-1755780837071
+[2025-08-21T12:53:57.074Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780837071]   - Platform: darwin
+[2025-08-21T12:53:57.075Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780837071]   - Max Jobs: 5
+[2025-08-21T12:53:57.076Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780837071]   - PID: 58556
+[2025-08-21T12:53:57.078Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780837071] WebSocketサーバーがポート 5066 で起動しました
+[2025-08-21T12:53:58.081Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780837071] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T12:53:58.100Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780837071] サーバーに接続しました
+[2025-08-21T12:53:58.102Z] [WARN] [darwin-appurunoMacBook-Air.local-1755780837071] サーバーからの未知のメッセージ: registered
+[2025-08-21T12:54:35.966Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780837071] ファイル存在確認: /Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T12:54:39.833Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780837071] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:54:40.787Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780837071] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:54:40.981Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780837071] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:54:41.143Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780837071] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:54:41.313Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780837071] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:54:41.476Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780837071] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:54:41.687Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780837071] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:56:07.618Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780967618] バッチエージェント（WebSocket版）が起動しました
+[2025-08-21T12:56:07.620Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780967618]   - Agent ID: darwin-appurunoMacBook-Air.local-1755780967618
+[2025-08-21T12:56:07.621Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780967618]   - Platform: darwin
+[2025-08-21T12:56:07.622Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780967618]   - Max Jobs: 5
+[2025-08-21T12:56:07.623Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780967618]   - PID: 58978
+[2025-08-21T12:56:07.625Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780967618] WebSocketサーバーがポート 5066 で起動しました
+[2025-08-21T12:56:08.627Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780967618] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T12:56:08.648Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780967618] サーバーに接続しました
+[2025-08-21T12:56:08.653Z] [WARN] [darwin-appurunoMacBook-Air.local-1755780967618] サーバーからの未知のメッセージ: registered
+[2025-08-21T12:57:27.610Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780967618] ファイル存在確認: /Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T12:57:32.486Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780967618] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:57:33.913Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780967618] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:57:34.106Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780967618] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:57:34.256Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780967618] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:57:34.422Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780967618] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:57:34.659Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780967618] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:57:34.871Z] [INFO] [darwin-appurunoMacBook-Air.local-1755780967618] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T12:58:40.894Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781120894] バッチエージェント（WebSocket版）が起動しました
+[2025-08-21T12:58:40.895Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781120894]   - Agent ID: darwin-appurunoMacBook-Air.local-1755781120894
+[2025-08-21T12:58:40.897Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781120894]   - Platform: darwin
+[2025-08-21T12:58:40.898Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781120894]   - Max Jobs: 5
+[2025-08-21T12:58:40.899Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781120894]   - PID: 59472
+[2025-08-21T12:58:40.901Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781120894] WebSocketサーバーがポート 5066 で起動しました
+[2025-08-21T12:58:41.904Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781120894] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T12:58:41.926Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781120894] サーバーに接続しました
+[2025-08-21T12:58:41.929Z] [WARN] [darwin-appurunoMacBook-Air.local-1755781120894] サーバーからの未知のメッセージ: registered
+[2025-08-21T12:59:21.300Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781120894] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T13:00:33.923Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781233922] バッチエージェント（WebSocket版）が起動しました
+[2025-08-21T13:00:33.924Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781233922]   - Agent ID: darwin-appurunoMacBook-Air.local-1755781233922
+[2025-08-21T13:00:33.926Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781233922]   - Platform: darwin
+[2025-08-21T13:00:33.927Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781233922]   - Max Jobs: 5
+[2025-08-21T13:00:33.929Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781233922]   - PID: 59900
+[2025-08-21T13:00:33.931Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781233922] WebSocketサーバーがポート 5066 で起動しました
+[2025-08-21T13:00:34.933Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781233922] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T13:00:34.953Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781233922] サーバーに接続しました
+[2025-08-21T13:00:34.956Z] [WARN] [darwin-appurunoMacBook-Air.local-1755781233922] サーバーからの未知のメッセージ: registered
+[2025-08-21T13:01:13.363Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781233922] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T13:01:14.498Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781233922] ファイル存在確認: /Users/apple/dev/batchManege/agent/Users/apple/dev/batchManege/test.sh -> 存在しない
+[2025-08-21T13:02:13.079Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] バッチエージェント（WebSocket版）が起動しました
+[2025-08-21T13:02:13.081Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079]   - Agent ID: darwin-appurunoMacBook-Air.local-1755781333079
+[2025-08-21T13:02:13.082Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079]   - Platform: darwin
+[2025-08-21T13:02:13.083Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079]   - Max Jobs: 5
+[2025-08-21T13:02:13.083Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079]   - PID: 60269
+[2025-08-21T13:02:13.085Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] WebSocketサーバーがポート 5066 で起動しました
+[2025-08-21T13:02:14.086Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T13:02:14.096Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバーに接続しました
+[2025-08-21T13:02:14.098Z] [WARN] [darwin-appurunoMacBook-Air.local-1755781333079] サーバーからの未知のメッセージ: registered
+[2025-08-21T13:03:34.890Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ファイル存在確認: /./Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T13:03:41.990Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ファイル存在確認: /./Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T13:03:42.021Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ジョブ batch-2-1755781421993 が終了しました (code: 0, signal: null)
+[2025-08-21T13:04:00.872Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ファイル存在確認: /./Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T13:04:00.902Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ジョブ batch-2-1755781440873 が終了しました (code: 0, signal: null)
+[2025-08-21T13:06:39.001Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバー接続が切断されました
+[2025-08-21T13:06:39.002Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] 1秒後に再接続を試行します (1/600)
+[2025-08-21T13:06:39.505Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T13:06:39.511Z] [ERROR] [darwin-appurunoMacBook-Air.local-1755781333079] サーバー接続エラー: 
+[2025-08-21T13:06:39.513Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバー接続が切断されました
+[2025-08-21T13:06:39.514Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] 1秒後に再接続を試行します (2/600)
+[2025-08-21T13:06:40.517Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T13:06:40.522Z] [ERROR] [darwin-appurunoMacBook-Air.local-1755781333079] サーバー接続エラー: 
+[2025-08-21T13:06:40.524Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバー接続が切断されました
+[2025-08-21T13:06:40.526Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] 2秒後に再接続を試行します (3/600)
+[2025-08-21T13:06:42.529Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T13:06:42.534Z] [ERROR] [darwin-appurunoMacBook-Air.local-1755781333079] サーバー接続エラー: 
+[2025-08-21T13:06:42.538Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバー接続が切断されました
+[2025-08-21T13:06:42.541Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] 4秒後に再接続を試行します (4/600)
+[2025-08-21T13:06:46.545Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T13:06:46.554Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバーに接続しました
+[2025-08-21T13:06:46.559Z] [WARN] [darwin-appurunoMacBook-Air.local-1755781333079] サーバーからの未知のメッセージ: registered
+[2025-08-21T13:07:13.273Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ファイル存在確認: /./Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T13:07:21.899Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ファイル存在確認: /./Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T13:07:21.938Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ジョブ batch-2-1755781641901 が終了しました (code: 0, signal: null)
+[2025-08-21T13:07:33.773Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ファイル存在確認: /./Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T13:07:33.803Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ジョブ batch-2-1755781653775 が終了しました (code: 0, signal: null)
+[2025-08-21T13:10:07.784Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ファイル存在確認: /./Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T13:10:07.817Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ジョブ batch-2-1755781807785 が終了しました (code: 0, signal: null)
+[2025-08-21T13:10:22.867Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ファイル存在確認: /./Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T13:10:26.707Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ファイル存在確認: /./Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T13:10:26.744Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ジョブ batch-2-1755781826708 が終了しました (code: 0, signal: null)
+[2025-08-21T13:12:50.523Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバー接続が切断されました
+[2025-08-21T13:12:50.525Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] 1秒後に再接続を試行します (1/600)
+[2025-08-21T13:12:51.026Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T13:12:51.032Z] [ERROR] [darwin-appurunoMacBook-Air.local-1755781333079] サーバー接続エラー: 
+[2025-08-21T13:12:51.035Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバー接続が切断されました
+[2025-08-21T13:12:51.036Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] 1秒後に再接続を試行します (2/600)
+[2025-08-21T13:12:52.038Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T13:12:52.043Z] [ERROR] [darwin-appurunoMacBook-Air.local-1755781333079] サーバー接続エラー: 
+[2025-08-21T13:12:52.045Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバー接続が切断されました
+[2025-08-21T13:12:52.046Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] 2秒後に再接続を試行します (3/600)
+[2025-08-21T13:12:54.049Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T13:12:54.052Z] [ERROR] [darwin-appurunoMacBook-Air.local-1755781333079] サーバー接続エラー: 
+[2025-08-21T13:12:54.054Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバー接続が切断されました
+[2025-08-21T13:12:54.056Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] 4秒後に再接続を試行します (4/600)
+[2025-08-21T13:12:58.059Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T13:12:58.070Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバーに接続しました
+[2025-08-21T13:12:58.074Z] [WARN] [darwin-appurunoMacBook-Air.local-1755781333079] サーバーからの未知のメッセージ: registered
+[2025-08-21T13:14:34.823Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ファイル存在確認: /./Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T13:14:39.141Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ファイル存在確認: /./Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T13:14:39.187Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ジョブ batch-2-1755782079145 が終了しました (code: 0, signal: null)
+[2025-08-21T13:16:16.553Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバー接続が切断されました
+[2025-08-21T13:16:16.554Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] 1秒後に再接続を試行します (1/600)
+[2025-08-21T13:16:17.056Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T13:16:17.062Z] [ERROR] [darwin-appurunoMacBook-Air.local-1755781333079] サーバー接続エラー: 
+[2025-08-21T13:16:17.064Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバー接続が切断されました
+[2025-08-21T13:16:17.066Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] 1秒後に再接続を試行します (2/600)
+[2025-08-21T13:16:18.070Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T13:16:18.073Z] [ERROR] [darwin-appurunoMacBook-Air.local-1755781333079] サーバー接続エラー: 
+[2025-08-21T13:16:18.076Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバー接続が切断されました
+[2025-08-21T13:16:18.077Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] 2秒後に再接続を試行します (3/600)
+[2025-08-21T13:16:20.080Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T13:16:20.083Z] [ERROR] [darwin-appurunoMacBook-Air.local-1755781333079] サーバー接続エラー: 
+[2025-08-21T13:16:20.085Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバー接続が切断されました
+[2025-08-21T13:16:20.087Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] 4秒後に再接続を試行します (4/600)
+[2025-08-21T13:16:24.090Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバーに接続中: ws://localhost:3005/ws/agent
+[2025-08-21T13:16:24.094Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] サーバーに接続しました
+[2025-08-21T13:16:24.097Z] [WARN] [darwin-appurunoMacBook-Air.local-1755781333079] サーバーからの未知のメッセージ: registered
+[2025-08-21T13:17:38.914Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ファイル存在確認: /./Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T13:17:42.956Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ファイル存在確認: /./Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T13:17:42.996Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ジョブ batch-2-1755782262958 が終了しました (code: 0, signal: null)
+[2025-08-21T13:18:07.811Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ファイル存在確認: /./Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T13:18:07.851Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ジョブ batch-2-1755782287814 が終了しました (code: 0, signal: null)
+[2025-08-21T13:26:05.555Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ファイル存在確認: /./Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T13:26:07.528Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ジョブ batch-2-1755782765558 が終了しました (code: 0, signal: null)
+[2025-08-21T13:26:25.161Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ファイル存在確認: /./Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T13:26:56.218Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ファイル存在確認: /./Users/apple/dev/batchManege/test.sh -> 存在
+[2025-08-21T13:26:58.867Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ジョブ batch-2-1755782816220 が終了しました (code: 0, signal: null)
+[2025-08-21T13:28:00.819Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ジョブ web-test-1755782880776 が終了しました (code: 0, signal: null)
+[2025-08-21T13:28:08.228Z] [INFO] [darwin-appurunoMacBook-Air.local-1755781333079] ジョブ test-1755782888195 が終了しました (code: 0, signal: null)

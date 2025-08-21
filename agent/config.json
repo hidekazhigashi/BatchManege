@@ -1,0 +1,28 @@
+{
+  "agent": {
+    "name": "BatchAgent",
+    "displayName": "開発用バッチエージェント",
+    "description": "メイン開発環境のバッチ実行エージェント",
+    "port": 5066,
+    "host": "0.0.0.0",
+    "maxConcurrentJobs": 5,
+    "heartbeatInterval": 30000,
+    "logLevel": "info"
+  },
+  "server": {
+    "url": "http://localhost:3005",
+    "wsUrl": "ws://localhost:3005/ws/agent",
+    "registerEndpoint": "/api/agents/register",
+    "heartbeatEndpoint": "/api/agents/heartbeat"
+  },
+  "logging": {
+    "enabled": true,
+    "maxLogFiles": 10,
+    "maxLogSize": "10MB",
+    "logDirectory": "./logs"
+  },
+  "memory": {
+    "gcInterval": 300000,
+    "maxMemoryUsage": "128MB"
+  }
+}

@@ -1,0 +1,2042 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>バッチ管理システム</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .batch-list {
+            margin-bottom: 30px;
+        }
+        .batch-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .batch-table th {
+            background: #f8f9fa;
+            padding: 12px;
+            text-align: left;
+            border-bottom: 2px solid #dee2e6;
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+            position: relative;
+        }
+        .batch-table th:hover {
+            background: #e9ecef;
+        }
+        .batch-table th.sortable::after {
+            content: ' ⇅';
+            color: #6c757d;
+            font-size: 12px;
+        }
+        .batch-table th.sort-asc::after {
+            content: ' ↑';
+            color: #007bff;
+        }
+        .batch-table th.sort-desc::after {
+            content: ' ↓';
+            color: #007bff;
+        }
+        .batch-table td {
+            padding: 12px;
+            border-bottom: 1px solid #dee2e6;
+            vertical-align: middle;
+        }
+        .batch-table tr:hover {
+            background: #f8f9fa;
+        }
+        .batch-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            background: #fff;
+        }
+        .batch-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .batch-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        .batch-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .status-stopped { background: #e9ecef; color: #6c757d; }
+        .status-running { background: #d4edda; color: #155724; }
+        .status-completed { background: #d1ecf1; color: #0c5460; }
+        .status-error { background: #f8d7da; color: #721c24; }
+        .batch-info {
+            margin-bottom: 15px;
+        }
+        .batch-info p {
+            margin: 5px 0;
+            color: #666;
+        }
+        .batch-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .btn-small {
+            padding: 4px 8px;
+            font-size: 12px;
+            margin-right: 3px;
+        }
+        .btn-info {
+            background: #17a2b8;
+            color: white;
+        }
+        .btn-info:hover {
+            background: #138496;
+        }
+        .logs-section {
+            margin-top: 20px;
+            display: none;
+        }
+        .logs-container {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .log-entry {
+            margin-bottom: 5px;
+            padding: 5px;
+            border-left: 3px solid #007bff;
+            background: white;
+        }
+        .log-timestamp {
+            color: #6c757d;
+            font-size: 10px;
+        }
+        .refresh-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .refresh-btn:hover {
+            background: #218838;
+        }
+        .add-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            cursor: pointer;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(0,123,255,0.3);
+        }
+        .add-btn:hover {
+            background: #0056b3;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        .close {
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: #000;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0,123,255,0.25);
+        }
+        .schedule-settings {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            display: none;
+        }
+        .schedule-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+        .schedule-row label {
+            margin: 0;
+            min-width: 80px;
+        }
+        .schedule-row .form-control {
+            flex: 1;
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        .btn-success:hover {
+            background: #218838;
+        }
+        .btn-warning {
+            background: #ffc107;
+            color: #212529;
+        }
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+        .nav-tabs {
+            display: flex;
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+            border-bottom: 2px solid #dee2e6;
+        }
+        .nav-tabs li {
+            margin-right: 5px;
+        }
+        .nav-tabs a {
+            display: block;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: #495057;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-bottom: none;
+            border-radius: 5px 5px 0 0;
+            transition: all 0.3s;
+        }
+        .nav-tabs a:hover {
+            background: #e9ecef;
+            color: #495057;
+        }
+        .nav-tabs a.active {
+            background: white;
+            color: #495057;
+            border-bottom: 2px solid white;
+            margin-bottom: -2px;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .agent-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            background: #fff;
+            margin-bottom: 20px;
+        }
+        .agent-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .agent-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+        .agent-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .status-online { background: #d4edda; color: #155724; }
+        .status-offline { background: #f8d7da; color: #721c24; }
+        .agent-info {
+            margin-bottom: 15px;
+        }
+        .agent-info p {
+            margin: 5px 0;
+            color: #666;
+        }
+        .memory-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 5px 0;
+        }
+        .memory-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745, #ffc107, #dc3545);
+            transition: width 0.3s;
+        }
+        .system-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .stat-item {
+            text-align: center;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+        .stat-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <button class="refresh-btn" onclick="loadBatches()" title="更新">🔄</button>
+    <button class="add-btn" onclick="openBatchModal()" title="新規バッチ追加">+</button>
+    
+    <div class="container">
+        <h1>バッチ管理システム</h1>
+        
+        <!-- ナビゲーションタブ -->
+        <ul class="nav-tabs">
+            <li><a href="#" onclick="showTab('batches')" id="batches-tab" class="active">📋 バッチ管理</a></li>
+            <li><a href="#" onclick="showTab('agents')" id="agents-tab">🖥️ エージェント一覧</a></li>
+        </ul>
+
+        <!-- バッチ管理タブ -->
+        <div id="batches-content" class="tab-content active">
+            <div id="batchList" class="batch-list">
+                <table class="batch-table">
+                    <thead>
+                        <tr>
+                            <th class="sortable" onclick="sortTable('name')">バッチ名</th>
+                            <th class="sortable" onclick="sortTable('status')">ステータス</th>
+                            <th class="sortable" onclick="sortTable('schedule')">スケジュール</th>
+                            <th class="sortable" onclick="sortTable('executionAgent')">実行場所</th>
+                            <th class="sortable" onclick="sortTable('lastRun')">最終実行</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="batchTableBody">
+                        <!-- バッチリストがここに表示されます -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- エージェント一覧タブ -->
+        <div id="agents-content" class="tab-content">
+            <div class="agent-summary" style="margin-bottom: 20px;">
+                <div class="system-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalAgents">0</div>
+                        <div class="stat-label">総エージェント数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="onlineAgents">0</div>
+                        <div class="stat-label">オンライン</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalJobs">0</div>
+                        <div class="stat-label">実行中ジョブ</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalMemory">0</div>
+                        <div class="stat-label">総メモリ使用量(MB)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="agentList" class="agent-list">
+                <table class="batch-table">
+                    <thead>
+                        <tr>
+                            <th class="sortable" onclick="sortAgentTable('name')">エージェント名</th>
+                            <th class="sortable" onclick="sortAgentTable('status')">ステータス</th>
+                            <th class="sortable" onclick="sortAgentTable('platform')">プラットフォーム</th>
+                            <th class="sortable" onclick="sortAgentTable('memory')">メモリ使用量</th>
+                            <th class="sortable" onclick="sortAgentTable('jobs')">実行中ジョブ</th>
+                            <th class="sortable" onclick="sortAgentTable('lastSeen')">最終接続</th>
+                        </tr>
+                    </thead>
+                    <tbody id="agentTableBody">
+                        <!-- エージェントリストがここに表示されます -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- バッチ追加/編集モーダル -->
+    <div id="batchModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">新規バッチ追加</div>
+                <span class="close" onclick="closeBatchModal()">&times;</span>
+            </div>
+            <form id="batchForm">
+                <div class="form-group">
+                    <label for="batchName">バッチ名 *</label>
+                    <input type="text" id="batchName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="batchCommand">実行コマンド *</label>
+                    <textarea id="batchCommand" class="form-control" rows="3" required placeholder="例: echo 'Hello World'" onchange="updateFileCheckVisibility()" onkeyup="updateFileCheckVisibility()"></textarea>
+                    <div id="fileCheckContainer" style="margin-top: 10px; display: none;">
+                        <button type="button" id="fileCheckBtn" class="btn btn-info btn-sm" onclick="checkBatchFile()">
+                            📁 ファイル存在確認
+                        </button>
+                        <span id="fileCheckStatus" style="margin-left: 10px;"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="executionAgent">実行エージェント</label>
+                    <select id="executionAgent" class="form-control" onchange="updateFileCheckVisibility()">
+                        <option value="">ローカル実行（サーバー）</option>
+                    </select>
+                    <small style="color: #666; font-size: 12px;">エージェントを選択すると、そのエージェント上でコマンドが実行されます</small>
+                </div>
+                <div class="form-group">
+                    <label for="scheduleType">スケジュール設定</label>
+                    <select id="scheduleType" class="form-control" onchange="updateScheduleSettings()">
+                        <option value="manual">手動実行のみ</option>
+                        <option value="daily">毎日</option>
+                        <option value="weekly">毎週</option>
+                        <option value="monthly">毎月</option>
+                        <option value="hourly">毎時</option>
+                        <option value="interval">間隔指定</option>
+                        <option value="custom">カスタム (cron)</option>
+                    </select>
+                </div>
+                <div id="scheduleSettings" class="schedule-settings">
+                    <!-- スケジュール詳細設定がここに表示される -->
+                </div>
+                
+                <!-- 連続実行設定 -->
+                <div class="form-group">
+                    <label for="onSuccessAction">正常完了時のアクション</label>
+                    <select id="onSuccessAction" class="form-control" onchange="updateNextBatchSettings()">
+                        <option value="none">何もしない</option>
+                        <option value="run_next">次のバッチを実行</option>
+                    </select>
+                </div>
+                
+                <div id="nextBatchSettings" class="form-group" style="display: none;">
+                    <label for="nextBatchId">次に実行するバッチ</label>
+                    <select id="nextBatchId" class="form-control">
+                        <option value="">バッチを選択してください</option>
+                    </select>
+                    
+                    <label for="waitBeforeNext" style="margin-top: 15px;">連続実行前の待ち時間</label>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <input type="number" id="waitBeforeNext" class="form-control" 
+                               min="0" max="3600" step="1" value="0" 
+                               style="width: 120px;">
+                        <span style="color: #666; font-size: 14px;">秒</span>
+                    </div>
+                    <small style="color: #666; font-size: 12px;">
+                        次のバッチを実行するまでの待ち時間を秒単位で指定（0〜3600秒）
+                    </small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="onErrorAction">エラー時のアクション</label>
+                    <select id="onErrorAction" class="form-control">
+                        <option value="stop">連続実行を停止</option>
+                        <option value="run_next">次のバッチを実行（エラーを無視）</option>
+                        <option value="ignore">何もしない</option>
+                    </select>
+                    <small style="color: #666; font-size: 12px;">エラーが発生した場合の処理を指定します</small>
+                </div>
+                
+                <div class="form-group" style="text-align: right; margin-top: 30px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeBatchModal()" style="margin-right: 10px;">キャンセル</button>
+                    <button type="submit" class="btn btn-success" id="submitBtn">追加</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ログ表示モーダル -->
+    <div id="logsModal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <div class="modal-title" id="logsModalTitle">ログ表示</div>
+                <span class="close" onclick="closeLogsModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div style="margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <button class="btn btn-primary" onclick="refreshLogs()" style="margin-right: 10px;">🔄 更新</button>
+                        <button class="btn btn-success" onclick="downloadLogsCSV()" id="downloadBtn">📥 CSV ダウンロード</button>
+                    </div>
+                    <div id="logsCount" style="color: #666; font-size: 14px;"></div>
+                </div>
+                <div id="logsContainer" class="logs-container" style="height: 400px; overflow-y: auto; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 4px; padding: 15px;">
+                    <!-- ログがここに表示される -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ログファイルプレビューモーダル -->
+    <div id="logPreviewModal" class="modal">
+        <div class="modal-content" style="max-width: 1000px; height: 80vh;">
+            <div class="modal-header">
+                <div class="modal-title" id="logPreviewModalTitle">ログファイルプレビュー</div>
+                <span class="close" onclick="closeLogPreviewModal()">&times;</span>
+            </div>
+            <div class="modal-body" style="height: calc(100% - 60px); display: flex; flex-direction: column;">
+                <div style="margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <button class="btn btn-success" onclick="downloadCurrentLogFile()" id="downloadCurrentBtn">📥 ダウンロード</button>
+                    </div>
+                    <div id="logFileInfo" style="color: #666; font-size: 14px;"></div>
+                </div>
+                <div id="logPreviewContainer" style="flex: 1; overflow-y: auto; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 4px; padding: 15px; font-family: 'Courier New', monospace; font-size: 12px; white-space: pre-wrap;">
+                    <!-- ログファイルの内容がここに表示される -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- バッチ詳細モーダル -->
+    <div id="batchDetailModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <div class="modal-header">
+                <div class="modal-title" id="batchDetailModalTitle">バッチ詳細</div>
+                <span class="close" onclick="closeBatchDetailModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="batchDetailContent">
+                    <!-- バッチ詳細がここに表示される -->
+                </div>
+                <div class="batch-actions" style="margin-top: 20px; text-align: center;">
+                    <button class="btn btn-primary" id="detailRunBtn" onclick="">実行</button>
+                    <button class="btn btn-danger" id="detailStopBtn" onclick="" style="display: none;">🛑 強制停止</button>
+                    <button class="btn btn-success" id="detailScheduleBtn" onclick="">スケジュール切替</button>
+                    <button class="btn btn-secondary" onclick="">ログ表示</button>
+                    <button class="btn btn-warning" onclick="">編集</button>
+                    <button class="btn btn-danger" onclick="">削除</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let batches = [];
+        let agents = [];
+        let currentTab = 'batches';
+        let currentSort = { column: null, direction: 'asc' };
+        let currentAgentSort = { column: null, direction: 'asc' };
+
+        async function loadBatches() {
+            try {
+                const response = await fetch('/api/batches');
+                batches = await response.json();
+                renderBatches();
+            } catch (error) {
+                console.error('バッチ情報の取得に失敗しました:', error);
+            }
+        }
+
+        function renderBatches() {
+            const batchTableBody = document.getElementById('batchTableBody');
+            batchTableBody.innerHTML = '';
+
+            batches.forEach(batch => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        <div style="font-weight: bold; color: #333;">${batch.name}</div>
+                        <div style="font-size: 12px; color: #666; margin-top: 2px;">${batch.command.length > 50 ? batch.command.substring(0, 50) + '...' : batch.command}</div>
+                    </td>
+                    <td>
+                        <span class="batch-status status-${batch.status}">${getStatusText(batch.status)}</span>
+                    </td>
+                    <td>
+                        <div style="font-size: 13px;">${getScheduleText(batch)}</div>
+                    </td>
+                    <td>${getExecutionLocationText(batch.executionAgent)}</td>
+                    <td>${batch.lastRun ? new Date(batch.lastRun).toLocaleString('ja-JP') : '未実行'}</td>
+                    <td>
+                        <button class="btn btn-primary btn-small" onclick="runBatch('${batch.id}')" ${batch.status === 'running' ? 'disabled' : ''}>
+                            実行
+                        </button>
+                        ${batch.status === 'running' ? 
+                            `<button class="btn btn-danger btn-small" onclick="killBatch('${batch.id}')">停止</button>` : ''
+                        }
+                        <button class="btn btn-info btn-small" onclick="showBatchDetailModal('${batch.id}')">
+                            詳細
+                        </button>
+                    </td>
+                `;
+                batchTableBody.appendChild(row);
+            });
+            
+            // ソートインジケータを更新
+            updateSortIndicators();
+        }
+
+        function sortTable(column) {
+            if (currentSort.column === column) {
+                // 同じカラムをクリックした場合は方向を反転
+                currentSort.direction = currentSort.direction === 'asc' ? 'desc' : 'asc';
+            } else {
+                // 新しいカラムの場合は昇順から開始
+                currentSort.column = column;
+                currentSort.direction = 'asc';
+            }
+            
+            batches.sort((a, b) => {
+                let aValue, bValue;
+                
+                switch (column) {
+                    case 'name':
+                        aValue = a.name.toLowerCase();
+                        bValue = b.name.toLowerCase();
+                        break;
+                    case 'status':
+                        const statusOrder = { 'running': 0, 'error': 1, 'completed': 2, 'stopped': 3 };
+                        aValue = statusOrder[a.status] || 999;
+                        bValue = statusOrder[b.status] || 999;
+                        break;
+                    case 'schedule':
+                        // スケジュール有効 > 手動 > 無効の順
+                        aValue = a.scheduleType === 'manual' ? 1 : (a.scheduleEnabled ? 0 : 2);
+                        bValue = b.scheduleType === 'manual' ? 1 : (b.scheduleEnabled ? 0 : 2);
+                        break;
+                    case 'executionAgent':
+                        aValue = a.executionAgent || 'local';
+                        bValue = b.executionAgent || 'local';
+                        break;
+                    case 'lastRun':
+                        aValue = a.lastRun ? new Date(a.lastRun).getTime() : 0;
+                        bValue = b.lastRun ? new Date(b.lastRun).getTime() : 0;
+                        break;
+                    default:
+                        return 0;
+                }
+                
+                if (currentSort.direction === 'asc') {
+                    return aValue < bValue ? -1 : aValue > bValue ? 1 : 0;
+                } else {
+                    return aValue > bValue ? -1 : aValue < bValue ? 1 : 0;
+                }
+            });
+            
+            renderBatches();
+        }
+
+        function updateSortIndicators() {
+            // 全てのソートクラスをクリア
+            document.querySelectorAll('.batch-table th').forEach(th => {
+                th.classList.remove('sort-asc', 'sort-desc');
+            });
+            
+            if (currentSort.column) {
+                const columnHeaders = {
+                    'name': 0,
+                    'status': 1,
+                    'schedule': 2,
+                    'executionAgent': 3,
+                    'lastRun': 4
+                };
+                
+                const headerIndex = columnHeaders[currentSort.column];
+                if (headerIndex !== undefined) {
+                    const header = document.querySelectorAll('.batch-table th')[headerIndex];
+                    header.classList.add(currentSort.direction === 'asc' ? 'sort-asc' : 'sort-desc');
+                }
+            }
+        }
+
+        function getStatusText(status) {
+            const statusMap = {
+                'stopped': '停止中',
+                'running': '実行中',
+                'completed': '完了',
+                'error': 'エラー'
+            };
+            return statusMap[status] || status;
+        }
+
+        function getScheduleText(batch) {
+            if (batch.scheduleType === 'manual') {
+                return '<span style="color: #6c757d;">手動実行のみ</span>';
+            }
+            
+            if (!batch.scheduleEnabled) {
+                return `<span style="color: #dc3545;">${batch.schedule || 'スケジュール設定済み'} (無効)</span>`;
+            }
+            
+            return `<span style="color: #28a745;">${batch.schedule || 'スケジュール設定済み'}</span>`;
+        }
+
+        function getExecutionLocationText(executionAgent) {
+            if (!executionAgent) {
+                return '🖥️ ローカル実行（サーバー）';
+            }
+            
+            // エージェント情報を取得してエージェント名を表示
+            const agent = agents.find(a => a.id === executionAgent);
+            if (agent) {
+                return `${getPlatformName(agent.platform)} ${agent.displayName || agent.name || agent.hostname} (リモート)`;
+            }
+            
+            return `🔗 エージェント: ${executionAgent.substring(0, 8)}... (リモート)`;
+        }
+
+        function getNextBatchText(batch) {
+            if (batch.onSuccessAction !== 'run_next' || !batch.nextBatchId) {
+                return '連続実行なし';
+            }
+            
+            const nextBatch = batches.find(b => b.id === batch.nextBatchId);
+            const waitTime = batch.waitBeforeNext || 0;
+            const waitText = waitTime > 0 ? ` (${waitTime}秒待機後)` : '';
+            
+            if (nextBatch) {
+                return `🔗 ${nextBatch.name} (ID: ${batch.nextBatchId})${waitText}`;
+            }
+            
+            return `🔗 バッチID: ${batch.nextBatchId} (バッチが見つかりません)${waitText}`;
+        }
+
+        async function runBatch(batchId) {
+            try {
+                const response = await fetch(`/api/batches/${batchId}/run`, {
+                    method: 'POST'
+                });
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showNotification('バッチの実行を開始しました', 'success');
+                    loadBatches();
+                } else {
+                    showNotification(result.error, 'error');
+                }
+            } catch (error) {
+                console.error('バッチ実行に失敗しました:', error);
+                showNotification('バッチ実行に失敗しました', 'error');
+            }
+        }
+
+        async function toggleSchedule(batchId) {
+            try {
+                const response = await fetch(`/api/batches/${batchId}/toggle-schedule`, {
+                    method: 'POST'
+                });
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showNotification(result.message, 'success');
+                    loadBatches();
+                } else {
+                    showNotification(result.error, 'error');
+                }
+            } catch (error) {
+                console.error('スケジュール切り替えに失敗しました:', error);
+                showNotification('スケジュール切り替えに失敗しました', 'error');
+            }
+        }
+
+        async function killBatch(batchId) {
+            const batch = batches.find(b => b.id === batchId);
+            if (!confirm(`実行中の「${batch.name}」を強制停止しますか？`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/batches/${batchId}/kill`, {
+                    method: 'POST'
+                });
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showNotification(result.message, 'success');
+                    loadBatches();
+                } else {
+                    showNotification(result.error, 'error');
+                }
+            } catch (error) {
+                console.error('バッチ強制停止に失敗しました:', error);
+                showNotification('バッチ強制停止に失敗しました', 'error');
+            }
+        }
+
+        // ログモーダル関連
+        let currentLogsBatchId = null;
+
+        async function showLogsModal(batchId) {
+            currentLogsBatchId = batchId;
+            const batch = batches.find(b => b.id === batchId);
+            const modal = document.getElementById('logsModal');
+            const modalTitle = document.getElementById('logsModalTitle');
+            
+            modalTitle.textContent = `${batch.name} - ログ表示`;
+            modal.style.display = 'block';
+            
+            await refreshLogs();
+        }
+
+        function closeLogsModal() {
+            const modal = document.getElementById('logsModal');
+            modal.style.display = 'none';
+            currentLogsBatchId = null;
+        }
+
+        async function refreshLogs() {
+            if (!currentLogsBatchId) return;
+            
+            try {
+                const response = await fetch(`/api/batches/${currentLogsBatchId}/logs`);
+                const result = await response.json();
+                
+                const logsContainer = document.getElementById('logsContainer');
+                const logsCount = document.getElementById('logsCount');
+                
+                logsContainer.innerHTML = '';
+                
+                if (result.logs.length === 0) {
+                    logsContainer.innerHTML = '<div style="text-align: center; color: #666; padding: 20px;">ログがありません</div>';
+                    logsCount.textContent = '';
+                } else {
+                    result.logs.forEach(log => {
+                        const logEntry = document.createElement('div');
+                        logEntry.className = 'log-entry';
+                        
+                        // ログファイル名がある場合はクリック可能なリンクに変換
+                        let message = log.message;
+                        if (log.logFile && message.includes('詳細はログファイルを参照')) {
+                            const filename = log.logFile;
+                            message = message.replace(
+                                '詳細はログファイルを参照',
+                                `<a href="#" onclick="previewLogFile('${filename}')" style="color: #007bff; text-decoration: underline; cursor: pointer;">詳細はログファイルを参照 (${filename})</a>
+                                 <button class="btn-mini" onclick="downloadLogFile('${filename}')" style="margin-left: 10px; padding: 2px 8px; font-size: 12px; background: #28a745; color: white; border: none; border-radius: 3px; cursor: pointer;">📥 DL</button>`
+                            );
+                        }
+                        
+                        logEntry.innerHTML = `
+                            <div class="log-timestamp">${new Date(log.timestamp).toLocaleString('ja-JP')}</div>
+                            <div>${message}</div>
+                        `;
+                        logsContainer.appendChild(logEntry);
+                    });
+                    
+                    logsCount.textContent = `${result.logs.length} 件のログ`;
+                    logsContainer.scrollTop = logsContainer.scrollHeight;
+                }
+            } catch (error) {
+                console.error('ログの取得に失敗しました:', error);
+                showNotification('ログの取得に失敗しました', 'error');
+            }
+        }
+
+        function downloadLogsCSV() {
+            if (!currentLogsBatchId) return;
+            
+            const downloadUrl = `/api/batches/${currentLogsBatchId}/logs/csv`;
+            const link = document.createElement('a');
+            link.href = downloadUrl;
+            link.download = '';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showNotification('CSVファイルのダウンロードを開始しました', 'success');
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                padding: 15px 25px;
+                border-radius: 4px;
+                color: white;
+                font-weight: bold;
+                z-index: 1000;
+                transition: opacity 0.3s;
+                ${type === 'success' ? 'background: #28a745;' : type === 'info' ? 'background: #17a2b8;' : 'background: #dc3545;'}
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // ログファイルプレビュー機能
+        let currentPreviewBatchId = null;
+        let currentPreviewFilename = null;
+
+        async function previewLogFile(filename) {
+            if (!currentLogsBatchId) return;
+            
+            currentPreviewBatchId = currentLogsBatchId;
+            currentPreviewFilename = filename;
+            
+            const modal = document.getElementById('logPreviewModal');
+            const modalTitle = document.getElementById('logPreviewModalTitle');
+            const logPreviewContainer = document.getElementById('logPreviewContainer');
+            const logFileInfo = document.getElementById('logFileInfo');
+            
+            modalTitle.textContent = `ログファイルプレビュー - ${filename}`;
+            logPreviewContainer.innerHTML = '<div style="text-align: center; padding: 20px;">読み込み中...</div>';
+            logFileInfo.textContent = '';
+            
+            modal.style.display = 'block';
+            
+            try {
+                const response = await fetch(`/api/batches/${currentLogsBatchId}/logfiles/${filename}/content`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    logPreviewContainer.textContent = data.content;
+                    logFileInfo.textContent = `サイズ: ${formatFileSize(data.size)} | 作成日時: ${new Date(data.created).toLocaleString('ja-JP')}`;
+                } else {
+                    logPreviewContainer.innerHTML = `<div style="color: #dc3545; text-align: center; padding: 20px;">エラー: ${data.error}</div>`;
+                    if (data.message) {
+                        logPreviewContainer.innerHTML += `<div style="color: #666; text-align: center; padding: 10px;">${data.message}</div>`;
+                    }
+                }
+            } catch (error) {
+                console.error('ログファイルプレビューエラー:', error);
+                logPreviewContainer.innerHTML = '<div style="color: #dc3545; text-align: center; padding: 20px;">ログファイルの読み込みに失敗しました</div>';
+            }
+        }
+
+        function closeLogPreviewModal() {
+            const modal = document.getElementById('logPreviewModal');
+            modal.style.display = 'none';
+            currentPreviewBatchId = null;
+            currentPreviewFilename = null;
+        }
+
+        function downloadCurrentLogFile() {
+            if (!currentPreviewBatchId || !currentPreviewFilename) return;
+            
+            const downloadUrl = `/api/batches/${currentPreviewBatchId}/logfiles/${currentPreviewFilename}`;
+            const link = document.createElement('a');
+            link.href = downloadUrl;
+            link.download = '';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showNotification(`ログファイル ${currentPreviewFilename} のダウンロードを開始しました`, 'success');
+        }
+
+        function downloadLogFile(filename) {
+            if (!currentLogsBatchId) return;
+            
+            const downloadUrl = `/api/batches/${currentLogsBatchId}/logfiles/${filename}`;
+            const link = document.createElement('a');
+            link.href = downloadUrl;
+            link.download = '';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showNotification(`ログファイル ${filename} のダウンロードを開始しました`, 'success');
+        }
+
+        // バッチ詳細モーダル関連
+        let currentDetailBatch = null;
+
+        function showBatchDetailModal(batchId) {
+            const batch = batches.find(b => b.id === batchId);
+            if (!batch) return;
+
+            currentDetailBatch = batch;
+            const modal = document.getElementById('batchDetailModal');
+            const modalTitle = document.getElementById('batchDetailModalTitle');
+            const content = document.getElementById('batchDetailContent');
+
+            modalTitle.textContent = `${batch.name} - 詳細情報`;
+
+            content.innerHTML = `
+                <div style="display: grid; gap: 15px;">
+                    <div>
+                        <strong>バッチ名:</strong> ${batch.name}
+                    </div>
+                    <div>
+                        <strong>コマンド:</strong> 
+                        <code style="background: #f8f9fa; padding: 5px; border-radius: 3px; display: block; margin-top: 5px;">${batch.command}</code>
+                    </div>
+                    <div>
+                        <strong>実行場所:</strong> ${getExecutionLocationText(batch.executionAgent)}
+                    </div>
+                    <div>
+                        <strong>ステータス:</strong> <span class="batch-status status-${batch.status}">${getStatusText(batch.status)}</span>
+                    </div>
+                    <div>
+                        <strong>スケジュール:</strong> ${getScheduleText(batch)}
+                    </div>
+                    <div>
+                        <strong>次のバッチ:</strong> ${getNextBatchText(batch)}
+                    </div>
+                    <div>
+                        <strong>最終実行:</strong> ${batch.lastRun ? new Date(batch.lastRun).toLocaleString('ja-JP') : '未実行'}
+                    </div>
+                </div>
+            `;
+
+            // ボタンの設定
+            updateDetailModalButtons(batch);
+
+            modal.style.display = 'block';
+        }
+
+        function updateDetailModalButtons(batch) {
+            const runBtn = document.getElementById('detailRunBtn');
+            const stopBtn = document.getElementById('detailStopBtn');
+            const scheduleBtn = document.getElementById('detailScheduleBtn');
+
+            // 実行ボタン
+            runBtn.onclick = () => {
+                closeBatchDetailModal();
+                runBatch(batch.id);
+            };
+            runBtn.disabled = batch.status === 'running';
+
+            // 停止ボタン
+            if (batch.status === 'running') {
+                stopBtn.style.display = 'inline-block';
+                stopBtn.onclick = () => {
+                    closeBatchDetailModal();
+                    killBatch(batch.id);
+                };
+            } else {
+                stopBtn.style.display = 'none';
+            }
+
+            // スケジュールボタン
+            if (batch.scheduleType !== 'manual') {
+                if (batch.scheduleEnabled) {
+                    scheduleBtn.textContent = '⏸️ スケジュール無効化';
+                    scheduleBtn.className = 'btn btn-warning';
+                } else {
+                    scheduleBtn.textContent = '▶️ スケジュール有効化';
+                    scheduleBtn.className = 'btn btn-success';
+                }
+                scheduleBtn.onclick = () => {
+                    closeBatchDetailModal();
+                    toggleSchedule(batch.id);
+                };
+                scheduleBtn.disabled = false;
+            } else {
+                scheduleBtn.textContent = '手動実行のみ';
+                scheduleBtn.className = 'btn btn-secondary';
+                scheduleBtn.disabled = true;
+            }
+
+            // その他のボタン設定
+            document.querySelector('#batchDetailModal .modal-body .batch-actions button:nth-child(4)').onclick = () => {
+                closeBatchDetailModal();
+                showLogsModal(batch.id);
+            };
+            document.querySelector('#batchDetailModal .modal-body .batch-actions button:nth-child(5)').onclick = () => {
+                closeBatchDetailModal();
+                editBatch(batch.id);
+            };
+            document.querySelector('#batchDetailModal .modal-body .batch-actions button:nth-child(6)').onclick = () => {
+                closeBatchDetailModal();
+                deleteBatch(batch.id);
+            };
+        }
+
+        function closeBatchDetailModal() {
+            const modal = document.getElementById('batchDetailModal');
+            modal.style.display = 'none';
+            currentDetailBatch = null;
+        }
+
+        // バッチ管理モーダル関連
+        let currentEditingBatch = null;
+
+        async function openBatchModal(batchId = null) {
+            const modal = document.getElementById('batchModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            // エージェント一覧を読み込んでセレクトボックスを更新
+            await loadAgentsForSelect();
+            
+            if (batchId) {
+                // 編集モード
+                currentEditingBatch = batches.find(b => b.id === batchId);
+                modalTitle.textContent = 'バッチ編集';
+                submitBtn.textContent = '更新';
+                fillBatchForm(currentEditingBatch);
+            } else {
+                // 新規作成モード
+                currentEditingBatch = null;
+                modalTitle.textContent = '新規バッチ追加';
+                submitBtn.textContent = '追加';
+                clearBatchForm();
+            }
+            
+            modal.style.display = 'block';
+        }
+
+        function closeBatchModal() {
+            const modal = document.getElementById('batchModal');
+            modal.style.display = 'none';
+            currentEditingBatch = null;
+            clearBatchForm();
+        }
+
+        function fillBatchForm(batch) {
+            document.getElementById('batchName').value = batch.name;
+            document.getElementById('batchCommand').value = batch.command;
+            document.getElementById('scheduleType').value = batch.scheduleType || 'manual';
+            document.getElementById('executionAgent').value = batch.executionAgent || '';
+            document.getElementById('onSuccessAction').value = batch.onSuccessAction || 'none';
+            document.getElementById('onErrorAction').value = batch.onErrorAction || 'stop';
+            updateScheduleSettings();
+            updateNextBatchSettings();
+            updateFileCheckVisibility();
+            
+            if (batch.scheduleSettings) {
+                fillScheduleSettings(batch.scheduleType, batch.scheduleSettings);
+            }
+            
+            // 次のバッチIDと待ち時間を設定（バッチ一覧読み込み後）
+            if (batch.nextBatchId) {
+                setTimeout(() => {
+                    document.getElementById('nextBatchId').value = batch.nextBatchId;
+                }, 100);
+            }
+            document.getElementById('waitBeforeNext').value = batch.waitBeforeNext || 0;
+        }
+
+        function clearBatchForm() {
+            document.getElementById('batchName').value = '';
+            document.getElementById('batchCommand').value = '';
+            document.getElementById('scheduleType').value = 'manual';
+            document.getElementById('executionAgent').value = '';
+            document.getElementById('onSuccessAction').value = 'none';
+            document.getElementById('nextBatchId').value = '';
+            document.getElementById('waitBeforeNext').value = '0';
+            document.getElementById('onErrorAction').value = 'stop';
+            updateScheduleSettings();
+            updateNextBatchSettings();
+            updateFileCheckVisibility();
+            resetFileValidation();
+        }
+
+        function updateScheduleSettings() {
+            const scheduleType = document.getElementById('scheduleType').value;
+            const settingsDiv = document.getElementById('scheduleSettings');
+            
+            if (scheduleType === 'manual') {
+                settingsDiv.style.display = 'none';
+                return;
+            }
+            
+            settingsDiv.style.display = 'block';
+            let html = '';
+            
+            switch (scheduleType) {
+                case 'daily':
+                    html = `
+                        <div class="schedule-row">
+                            <label>時刻:</label>
+                            <input type="number" id="hour" class="form-control" min="0" max="23" value="0">
+                            <span>時</span>
+                            <input type="number" id="minute" class="form-control" min="0" max="59" value="0">
+                            <span>分</span>
+                        </div>
+                    `;
+                    break;
+                case 'weekly':
+                    html = `
+                        <div class="schedule-row">
+                            <label>曜日:</label>
+                            <select id="dayOfWeek" class="form-control">
+                                <option value="0">日曜日</option>
+                                <option value="1">月曜日</option>
+                                <option value="2">火曜日</option>
+                                <option value="3">水曜日</option>
+                                <option value="4">木曜日</option>
+                                <option value="5">金曜日</option>
+                                <option value="6">土曜日</option>
+                            </select>
+                        </div>
+                        <div class="schedule-row">
+                            <label>時刻:</label>
+                            <input type="number" id="hour" class="form-control" min="0" max="23" value="0">
+                            <span>時</span>
+                            <input type="number" id="minute" class="form-control" min="0" max="59" value="0">
+                            <span>分</span>
+                        </div>
+                    `;
+                    break;
+                case 'monthly':
+                    html = `
+                        <div class="schedule-row">
+                            <label>日付:</label>
+                            <input type="number" id="dayOfMonth" class="form-control" min="1" max="31" value="1">
+                            <span>日</span>
+                        </div>
+                        <div class="schedule-row">
+                            <label>時刻:</label>
+                            <input type="number" id="hour" class="form-control" min="0" max="23" value="0">
+                            <span>時</span>
+                            <input type="number" id="minute" class="form-control" min="0" max="59" value="0">
+                            <span>分</span>
+                        </div>
+                    `;
+                    break;
+                case 'hourly':
+                    html = `
+                        <div class="schedule-row">
+                            <label>分:</label>
+                            <input type="number" id="minute" class="form-control" min="0" max="59" value="0">
+                            <span>分</span>
+                        </div>
+                    `;
+                    break;
+                case 'interval':
+                    html = `
+                        <div class="schedule-row">
+                            <label>間隔:</label>
+                            <input type="number" id="intervalMinutes" class="form-control" min="1" value="60">
+                            <span>分ごと</span>
+                        </div>
+                    `;
+                    break;
+                case 'custom':
+                    html = `
+                        <div class="schedule-row">
+                            <label>Cron式:</label>
+                            <input type="text" id="cronExpression" class="form-control" placeholder="0 0 * * *">
+                        </div>
+                        <small>形式: 分 時 日 月 曜日</small>
+                    `;
+                    break;
+            }
+            
+            settingsDiv.innerHTML = html;
+        }
+
+        function fillScheduleSettings(scheduleType, settings) {
+            switch (scheduleType) {
+                case 'daily':
+                    if (settings.hour !== undefined) document.getElementById('hour').value = settings.hour;
+                    if (settings.minute !== undefined) document.getElementById('minute').value = settings.minute;
+                    break;
+                case 'weekly':
+                    if (settings.dayOfWeek !== undefined) document.getElementById('dayOfWeek').value = settings.dayOfWeek;
+                    if (settings.hour !== undefined) document.getElementById('hour').value = settings.hour;
+                    if (settings.minute !== undefined) document.getElementById('minute').value = settings.minute;
+                    break;
+                case 'monthly':
+                    if (settings.dayOfMonth !== undefined) document.getElementById('dayOfMonth').value = settings.dayOfMonth;
+                    if (settings.hour !== undefined) document.getElementById('hour').value = settings.hour;
+                    if (settings.minute !== undefined) document.getElementById('minute').value = settings.minute;
+                    break;
+                case 'hourly':
+                    if (settings.minute !== undefined) document.getElementById('minute').value = settings.minute;
+                    break;
+                case 'interval':
+                    if (settings.intervalMinutes !== undefined) document.getElementById('intervalMinutes').value = settings.intervalMinutes;
+                    break;
+                case 'custom':
+                    if (settings.cronExpression !== undefined) document.getElementById('cronExpression').value = settings.cronExpression;
+                    break;
+            }
+        }
+
+        function getScheduleSettings(scheduleType) {
+            const settings = {};
+            
+            switch (scheduleType) {
+                case 'daily':
+                    settings.hour = parseInt(document.getElementById('hour').value);
+                    settings.minute = parseInt(document.getElementById('minute').value);
+                    break;
+                case 'weekly':
+                    settings.dayOfWeek = parseInt(document.getElementById('dayOfWeek').value);
+                    settings.hour = parseInt(document.getElementById('hour').value);
+                    settings.minute = parseInt(document.getElementById('minute').value);
+                    break;
+                case 'monthly':
+                    settings.dayOfMonth = parseInt(document.getElementById('dayOfMonth').value);
+                    settings.hour = parseInt(document.getElementById('hour').value);
+                    settings.minute = parseInt(document.getElementById('minute').value);
+                    break;
+                case 'hourly':
+                    settings.minute = parseInt(document.getElementById('minute').value);
+                    break;
+                case 'interval':
+                    settings.intervalMinutes = parseInt(document.getElementById('intervalMinutes').value);
+                    break;
+                case 'custom':
+                    settings.cronExpression = document.getElementById('cronExpression').value;
+                    break;
+            }
+            
+            return settings;
+        }
+
+        // バッチフォーム送信
+        document.getElementById('batchForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('batchName').value;
+            const command = document.getElementById('batchCommand').value;
+            const scheduleType = document.getElementById('scheduleType').value;
+            const executionAgent = document.getElementById('executionAgent').value;
+            const onSuccessAction = document.getElementById('onSuccessAction').value;
+            const nextBatchId = document.getElementById('nextBatchId').value;
+            const waitBeforeNext = parseInt(document.getElementById('waitBeforeNext').value) || 0;
+            const onErrorAction = document.getElementById('onErrorAction').value;
+            const scheduleSettings = getScheduleSettings(scheduleType);
+            
+            // リモート実行時はファイル確認が必須
+            if (executionAgent) {
+                const fileValidationStatus = document.getElementById('fileCheckStatus').dataset.status;
+                if (fileValidationStatus !== 'valid') {
+                    showNotification('リモート実行時はファイル存在確認が必要です。「📁 ファイル存在確認」ボタンをクリックしてください。', 'error');
+                    return;
+                }
+            }
+            
+            const batchData = { name, command, scheduleType, scheduleSettings, executionAgent, onSuccessAction, nextBatchId, waitBeforeNext, onErrorAction };
+            
+            try {
+                let response;
+                if (currentEditingBatch) {
+                    // 更新
+                    response = await fetch(`/api/batches/${currentEditingBatch.id}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(batchData)
+                    });
+                } else {
+                    // 新規作成
+                    response = await fetch('/api/batches', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(batchData)
+                    });
+                }
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showNotification(result.message, 'success');
+                    closeBatchModal();
+                    loadBatches();
+                } else {
+                    showNotification(result.error, 'error');
+                }
+            } catch (error) {
+                console.error('バッチ操作に失敗しました:', error);
+                showNotification('バッチ操作に失敗しました', 'error');
+            }
+        });
+
+        function editBatch(batchId) {
+            openBatchModal(batchId);
+        }
+
+        async function deleteBatch(batchId) {
+            const batch = batches.find(b => b.id === batchId);
+            if (!confirm(`「${batch.name}」を削除しますか？`)) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/batches/${batchId}`, {
+                    method: 'DELETE'
+                });
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showNotification(result.message, 'success');
+                    loadBatches();
+                } else {
+                    showNotification(result.error, 'error');
+                }
+            } catch (error) {
+                console.error('バッチ削除に失敗しました:', error);
+                showNotification('バッチ削除に失敗しました', 'error');
+            }
+        }
+
+        // モーダル外クリックで閉じる
+        window.onclick = function(event) {
+            const batchModal = document.getElementById('batchModal');
+            const logsModal = document.getElementById('logsModal');
+            const batchDetailModal = document.getElementById('batchDetailModal');
+            const logPreviewModal = document.getElementById('logPreviewModal');
+            
+            if (event.target === batchModal) {
+                closeBatchModal();
+            } else if (event.target === logsModal) {
+                closeLogsModal();
+            } else if (event.target === batchDetailModal) {
+                closeBatchDetailModal();
+            } else if (event.target === logPreviewModal) {
+                closeLogPreviewModal();
+            }
+        }
+
+        // タブ切り替え機能
+        function showTab(tabName) {
+            currentTab = tabName;
+            
+            // タブボタンの状態更新
+            document.querySelectorAll('.nav-tabs a').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.getElementById(tabName + '-tab').classList.add('active');
+            
+            // タブコンテンツの表示切り替え
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tabName + '-content').classList.add('active');
+            
+            // データの読み込み
+            if (tabName === 'batches') {
+                loadBatches();
+            } else if (tabName === 'agents') {
+                loadAgents();
+            }
+        }
+
+        // エージェント一覧読み込み
+        async function loadAgents() {
+            try {
+                console.log('エージェント一覧を読み込み中...');
+                const response = await fetch('/api/agents');
+                const data = await response.json();
+                console.log('エージェントデータ:', data);
+                agents = data.agents || [];
+                console.log('エージェント数:', agents.length);
+                renderAgents();
+                updateAgentSummary();
+            } catch (error) {
+                console.error('エージェント情報の取得に失敗しました:', error);
+                showNotification('エージェント情報の取得に失敗しました', 'error');
+            }
+        }
+
+        // エージェント一覧表示
+        function renderAgents() {
+            console.log('エージェント一覧を描画中...', agents);
+            const agentTableBody = document.getElementById('agentTableBody');
+            agentTableBody.innerHTML = '';
+
+            if (agents.length === 0) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td colspan="6" style="text-align: center; padding: 40px; color: #666;">
+                        <h3>🔌 接続されているエージェントがありません</h3>
+                        <p>エージェントを起動してサーバーに接続してください</p>
+                        <code>npm run start-ws</code>
+                    </td>
+                `;
+                agentTableBody.appendChild(row);
+                return;
+            }
+
+            agents.forEach(agent => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>
+                        <div style="font-weight: bold; color: #333;">${getPlatformName(agent.platform)} ${agent.displayName || agent.name || agent.hostname}</div>
+                        <div style="font-size: 12px; color: #666; margin-top: 2px;">${agent.hostname}</div>
+                        <div style="font-size: 10px; color: #999; margin-top: 1px;">${agent.id.substring(0, 16)}...</div>
+                    </td>
+                    <td>
+                        <span class="batch-status status-${agent.status === 'online' ? 'running' : 'stopped'}">${agent.status === 'online' ? 'オンライン' : 'オフライン'}</span>
+                    </td>
+                    <td>
+                        <div style="font-size: 13px;">${getPlatformName(agent.platform)} ${agent.platform}</div>
+                    </td>
+                    <td>
+                        ${agent.memory ? `
+                            <div style="font-size: 13px; margin-bottom: 3px;">${agent.memory.rss} MB</div>
+                            <div class="memory-bar" style="width: 60px; height: 4px; background: #e9ecef; border-radius: 2px; overflow: hidden;">
+                                <div class="memory-fill" style="height: 100%; width: ${getMemoryPercentage(agent.memory)}%; background: linear-gradient(90deg, #28a745, #ffc107, #dc3545);"></div>
+                            </div>
+                        ` : '<span style="color: #666;">不明</span>'}
+                    </td>
+                    <td>${agent.runningJobs || 0} 件</td>
+                    <td>
+                        <div style="font-size: 13px;">${formatDateTime(agent.lastHeartbeat)}</div>
+                        <div style="font-size: 11px; color: #666; margin-top: 2px;">稼働: ${formatUptime(agent.uptime)}</div>
+                    </td>
+                `;
+                agentTableBody.appendChild(row);
+            });
+            
+            // ソートインジケータを更新
+            updateAgentSortIndicators();
+        }
+
+        function sortAgentTable(column) {
+            if (currentAgentSort.column === column) {
+                // 同じカラムをクリックした場合は方向を反転
+                currentAgentSort.direction = currentAgentSort.direction === 'asc' ? 'desc' : 'asc';
+            } else {
+                // 新しいカラムの場合は昇順から開始
+                currentAgentSort.column = column;
+                currentAgentSort.direction = 'asc';
+            }
+            
+            agents.sort((a, b) => {
+                let aValue, bValue;
+                
+                switch (column) {
+                    case 'name':
+                        aValue = (a.displayName || a.name || a.hostname).toLowerCase();
+                        bValue = (b.displayName || b.name || b.hostname).toLowerCase();
+                        break;
+                    case 'status':
+                        aValue = a.status === 'online' ? 0 : 1;
+                        bValue = b.status === 'online' ? 0 : 1;
+                        break;
+                    case 'platform':
+                        aValue = a.platform || '';
+                        bValue = b.platform || '';
+                        break;
+                    case 'memory':
+                        aValue = a.memory ? a.memory.rss : 0;
+                        bValue = b.memory ? b.memory.rss : 0;
+                        break;
+                    case 'jobs':
+                        aValue = a.runningJobs || 0;
+                        bValue = b.runningJobs || 0;
+                        break;
+                    case 'lastSeen':
+                        aValue = a.lastHeartbeat ? new Date(a.lastHeartbeat).getTime() : 0;
+                        bValue = b.lastHeartbeat ? new Date(b.lastHeartbeat).getTime() : 0;
+                        break;
+                    default:
+                        return 0;
+                }
+                
+                if (currentAgentSort.direction === 'asc') {
+                    return aValue < bValue ? -1 : aValue > bValue ? 1 : 0;
+                } else {
+                    return aValue > bValue ? -1 : aValue < bValue ? 1 : 0;
+                }
+            });
+            
+            renderAgents();
+        }
+
+        function updateAgentSortIndicators() {
+            // 全てのソートクラスをクリア
+            document.querySelectorAll('#agentList .batch-table th').forEach(th => {
+                th.classList.remove('sort-asc', 'sort-desc');
+            });
+            
+            if (currentAgentSort.column) {
+                const columnHeaders = {
+                    'name': 0,
+                    'status': 1,
+                    'platform': 2,
+                    'memory': 3,
+                    'jobs': 4,
+                    'lastSeen': 5
+                };
+                
+                const headerIndex = columnHeaders[currentAgentSort.column];
+                if (headerIndex !== undefined) {
+                    const headers = document.querySelectorAll('#agentList .batch-table th');
+                    if (headers[headerIndex]) {
+                        headers[headerIndex].classList.add(currentAgentSort.direction === 'asc' ? 'sort-asc' : 'sort-desc');
+                    }
+                }
+            }
+        }
+
+        // エージェント概要統計の更新
+        function updateAgentSummary() {
+            const totalAgents = agents.length;
+            const onlineAgents = agents.filter(a => a.status === 'online').length;
+            const totalJobs = agents.reduce((sum, a) => sum + (a.runningJobs || 0), 0);
+            const totalMemory = agents.reduce((sum, a) => sum + (a.memory ? a.memory.rss : 0), 0);
+
+            document.getElementById('totalAgents').textContent = totalAgents;
+            document.getElementById('onlineAgents').textContent = onlineAgents;
+            document.getElementById('totalJobs').textContent = totalJobs;
+            document.getElementById('totalMemory').textContent = totalMemory;
+        }
+
+        // ユーティリティ関数
+        function getPlatformName(platform) {
+            const platforms = {
+                'win32': '🪟',
+                'darwin': '🍎',
+                'linux': '🐧'
+            };
+            return platforms[platform] || '💻';
+        }
+
+        function formatUptime(seconds) {
+            if (!seconds) return '不明';
+            
+            const hours = Math.floor(seconds / 3600);
+            const minutes = Math.floor((seconds % 3600) / 60);
+            const secs = Math.floor(seconds % 60);
+            
+            if (hours > 0) {
+                return `${hours}時間${minutes}分`;
+            } else if (minutes > 0) {
+                return `${minutes}分${secs}秒`;
+            } else {
+                return `${secs}秒`;
+            }
+        }
+
+        function formatDateTime(dateString) {
+            if (!dateString) return '不明';
+            return new Date(dateString).toLocaleString('ja-JP');
+        }
+
+        function getMemoryPercentage(memory) {
+            if (!memory || !memory.heapTotal) return 0;
+            return Math.round((memory.heapUsed / memory.heapTotal) * 100);
+        }
+
+        // エージェント操作関数
+        async function testAgentConnection(agentId) {
+            try {
+                showNotification('エージェント接続をテスト中...', 'info');
+                
+                // 簡単な ping テストを実行
+                const response = await fetch(`/api/agents/${agentId}/execute`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        jobId: `test-${Date.now()}`,
+                        command: 'echo "Agent connection test successful"',
+                        timeout: 5000
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showNotification('エージェント接続テスト成功', 'success');
+                } else {
+                    showNotification(`接続テスト失敗: ${result.error}`, 'error');
+                }
+            } catch (error) {
+                console.error('接続テストエラー:', error);
+                showNotification('接続テストでエラーが発生しました', 'error');
+            }
+        }
+
+        async function runTestBatch(agentId) {
+            try {
+                const command = 'echo "Test batch from web interface" && echo "Current time: $(date)"';
+                
+                showNotification('テストバッチを実行中...', 'info');
+                
+                const response = await fetch(`/api/agents/${agentId}/execute`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        jobId: `web-test-${Date.now()}`,
+                        command: command,
+                        timeout: 10000
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showNotification('テストバッチの実行を開始しました', 'success');
+                } else {
+                    showNotification(`バッチ実行失敗: ${result.error}`, 'error');
+                }
+            } catch (error) {
+                console.error('バッチ実行エラー:', error);
+                showNotification('バッチ実行でエラーが発生しました', 'error');
+            }
+        }
+
+        function showAgentDetails(agentId) {
+            const agent = agents.find(a => a.id === agentId);
+            if (!agent) return;
+            
+            const details = `
+エージェント詳細情報
+
+名前: ${agent.displayName || agent.name || 'N/A'}
+${agent.description ? `説明: ${agent.description}` : ''}
+ID: ${agent.id}
+ホスト名: ${agent.hostname}
+プラットフォーム: ${agent.platform}
+ステータス: ${agent.status}
+稼働時間: ${formatUptime(agent.uptime)}
+実行中ジョブ: ${agent.runningJobs || 0} 件
+登録日時: ${formatDateTime(agent.registeredAt)}
+最終ハートビート: ${formatDateTime(agent.lastHeartbeat)}
+
+メモリ使用量:
+- RSS: ${agent.memory?.rss || 'N/A'} MB
+- Heap使用量: ${agent.memory?.heapUsed || 'N/A'} MB
+- Heap総量: ${agent.memory?.heapTotal || 'N/A'} MB
+            `;
+            
+            alert(details);
+        }
+
+        // エージェント一覧をセレクトボックス用に読み込み
+        async function loadAgentsForSelect() {
+            try {
+                const response = await fetch('/api/agents');
+                const data = await response.json();
+                const onlineAgents = (data.agents || []).filter(agent => agent.status === 'online');
+                
+                const select = document.getElementById('executionAgent');
+                
+                // 既存のオプションをクリア（最初のローカル実行オプション以外）
+                while (select.children.length > 1) {
+                    select.removeChild(select.lastChild);
+                }
+                
+                // オンラインエージェントをオプションとして追加
+                onlineAgents.forEach(agent => {
+                    const option = document.createElement('option');
+                    option.value = agent.id;
+                    option.textContent = `${getPlatformName(agent.platform)} ${agent.displayName || agent.name || agent.hostname} (${agent.hostname})`;
+                    select.appendChild(option);
+                });
+                
+                if (onlineAgents.length === 0) {
+                    const option = document.createElement('option');
+                    option.value = '';
+                    option.textContent = '利用可能なエージェントがありません';
+                    option.disabled = true;
+                    select.appendChild(option);
+                }
+            } catch (error) {
+                console.error('エージェント一覧の取得に失敗しました:', error);
+            }
+        }
+
+        // 次のバッチ設定の表示制御
+        function updateNextBatchSettings() {
+            const onSuccessAction = document.getElementById('onSuccessAction').value;
+            const nextBatchSettings = document.getElementById('nextBatchSettings');
+            
+            if (onSuccessAction === 'run_next') {
+                nextBatchSettings.style.display = 'block';
+                loadBatchesForSelect();
+            } else {
+                nextBatchSettings.style.display = 'none';
+            }
+        }
+
+        // 次のバッチ選択用にバッチ一覧を読み込み
+        async function loadBatchesForSelect() {
+            try {
+                const response = await fetch('/api/batches');
+                const allBatches = await response.json();
+                
+                const select = document.getElementById('nextBatchId');
+                
+                // 既存のオプションをクリア
+                select.innerHTML = '<option value="">バッチを選択してください</option>';
+                
+                // 現在編集中のバッチ以外を選択肢として追加
+                const currentBatchId = currentEditingBatch ? currentEditingBatch.id : null;
+                allBatches.forEach(batch => {
+                    if (batch.id !== currentBatchId) {
+                        const option = document.createElement('option');
+                        option.value = batch.id;
+                        option.textContent = `${batch.name} (ID: ${batch.id})`;
+                        select.appendChild(option);
+                    }
+                });
+            } catch (error) {
+                console.error('バッチ一覧の取得に失敗しました:', error);
+            }
+        }
+
+        // 初期化
+        loadBatches();
+
+        // ファイル確認関連の関数
+        function needsFileValidation(command, executionAgent) {
+            // リモート実行の場合は常にファイル確認を表示
+            if (!executionAgent) {
+                console.log('No execution agent selected');
+                return false;
+            }
+            
+            // リモートエージェントが選択されていればファイル確認を表示
+            console.log('Remote agent selected, showing file validation:', executionAgent);
+            return true;
+        }
+        
+        function updateFileCheckVisibility() {
+            const command = document.getElementById('batchCommand').value;
+            const executionAgent = document.getElementById('executionAgent').value;
+            const container = document.getElementById('fileCheckContainer');
+            
+            console.log('updateFileCheckVisibility called:', { command, executionAgent });
+            
+            if (needsFileValidation(command, executionAgent)) {
+                console.log('Showing file check container');
+                container.style.display = 'block';
+                resetFileValidation();
+            } else {
+                console.log('Hiding file check container');
+                container.style.display = 'none';
+            }
+        }
+        
+        function resetFileValidation() {
+            const status = document.getElementById('fileCheckStatus');
+            const btn = document.getElementById('fileCheckBtn');
+            
+            status.textContent = '';
+            status.dataset.status = '';
+            btn.disabled = false;
+            btn.textContent = '📁 ファイル存在確認';
+        }
+        
+        async function checkBatchFile() {
+            const command = document.getElementById('batchCommand').value.trim();
+            const executionAgent = document.getElementById('executionAgent').value;
+            const status = document.getElementById('fileCheckStatus');
+            const btn = document.getElementById('fileCheckBtn');
+            
+            console.log('ファイル確認開始:', { command, executionAgent });
+            
+            if (!command || !executionAgent) {
+                status.textContent = '⚠️ コマンドとエージェントを指定してください';
+                status.style.color = '#ff6b6b';
+                return;
+            }
+            
+            const commandParts = command.split(/\s+/);
+            const filePath = commandParts[0];
+            
+            // ファイルパスらしくない場合は警告
+            if (!filePath.includes('.') && !filePath.includes('/') && !filePath.includes('\\')) {
+                status.textContent = '⚠️ ファイルパスが含まれていないようです。確認しますか？';
+                status.style.color = '#ff9800';
+                // 3秒後に確認を続行
+                setTimeout(() => {
+                    if (status.textContent.includes('ファイルパスが含まれていない')) {
+                        continueFileCheck();
+                    }
+                }, 3000);
+                return;
+            }
+            
+            continueFileCheck();
+            
+            async function continueFileCheck() {
+                console.log('確認するファイルパス:', filePath);
+                
+                // ボタンを無効化してローディング表示
+                btn.disabled = true;
+                btn.textContent = '⏳ 確認中...';
+                status.textContent = '確認中...';
+                status.style.color = '#666';
+                
+                try {
+                    const requestBody = {
+                        filePath: filePath,
+                        agentId: executionAgent
+                    };
+                    
+                    console.log('API送信データ:', requestBody);
+                    
+                    const response = await fetch('/api/batches/check-file', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(requestBody)
+                    });
+                    
+                    console.log('API応答ステータス:', response.status);
+                    
+                    const result = await response.json();
+                    console.log('API応答データ:', result);
+                    
+                    if (response.ok && result.exists) {
+                        status.textContent = '✅ ファイルが存在します';
+                        status.style.color = '#4CAF50';
+                        status.dataset.status = 'valid';
+                        btn.textContent = '✅ 確認済み';
+                    } else {
+                        status.textContent = `❌ ${result.error || 'ファイルが見つかりません'}`;
+                        status.style.color = '#ff6b6b';
+                        status.dataset.status = 'invalid';
+                        btn.disabled = false;
+                        btn.textContent = '📁 ファイル存在確認';
+                    }
+                } catch (error) {
+                    console.error('ファイル確認エラー:', error);
+                    status.textContent = '❌ 確認に失敗しました';
+                    status.style.color = '#ff6b6b';
+                    status.dataset.status = 'invalid';
+                    btn.disabled = false;
+                    btn.textContent = '📁 ファイル存在確認';
+                }
+            }
+        }
+
+        // 5秒ごとに自動更新
+        setInterval(() => {
+            if (currentTab === 'batches') {
+                loadBatches();
+            } else if (currentTab === 'agents') {
+                loadAgents();
+            }
+        }, 5000);
+    </script>
+</body>
+</html>

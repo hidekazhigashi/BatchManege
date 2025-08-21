@@ -1,0 +1,33 @@
+[Unit]
+Description=Batch Agent Service
+Documentation=https://github.com/yourcompany/batch-agent
+After=network.target
+
+[Service]
+Type=simple
+User=batchagent
+Group=batchagent
+WorkingDirectory=/opt/batch-agent
+ExecStart=/usr/bin/node agent.js
+ExecReload=/bin/kill -HUP $MAINPID
+KillMode=process
+Restart=on-failure
+RestartSec=10s
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/batch-agent/logs
+
+# Resource limits
+LimitNOFILE=1024
+MemoryLimit=128M
+
+# Environment
+Environment=NODE_ENV=production
+Environment=NODE_OPTIONS=--max-old-space-size=128 --expose-gc
+
+[Install]
+WantedBy=multi-user.target
